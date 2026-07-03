@@ -40,7 +40,6 @@ def stop_bg_process() -> None:
     """Stop process
     """
     with open(_config.PID, 'r') as pidfile:
-        pid = int(pidfile.readline())
         try:
             os.kill(pid, _config.STOP_SIGNAL)
         except OSError:
